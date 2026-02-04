@@ -23,7 +23,7 @@ function Invoke-EDRCheck{
         naswSP.sys             {Obj @{Driver=$_;EDR= 'Avast'                    }}
         edrsensor.sys          {Obj @{Driver=$_;EDR= 'BitDefender SRL'          }}
         CarbonBlackK.sys       {Obj @{Driver=$_;EDR= 'Carbon Black'             }}
-        parity.sys             {Obj @{Driver=$_;ERD= 'Carbon Black'             }}
+        parity.sys             {Obj @{Driver=$_;EDR= 'Carbon Black'             }}
         csacentr.sys           {Obj @{Driver=$_;EDR= 'Cisco'                    }}
         csaenh.sys             {Obj @{Driver=$_;EDR= 'Cisco'                    }}
         csareg.sys             {Obj @{Driver=$_;EDR= 'Cisco'                    }}
@@ -43,7 +43,7 @@ function Invoke-EDRCheck{
         CRExecPrev.sys         {Obj @{Driver=$_;EDR= 'Cybereason'               }}
         CyOptics.sys           {Obj @{Driver=$_;EDR= 'Cylance Inc.'             }}
         CyProtectDrv32.sys     {Obj @{Driver=$_;EDR= 'Cylance Inc.'             }}
-        CyProtectDrv64.sys.sys {Obj @{Driver=$_;EDR= 'Cylance Inc.'             }}
+        CyProtectDrv64.sys     {Obj @{Driver=$_;EDR= 'Cylance Inc.'             }}
         groundling32.sys       {Obj @{Driver=$_;EDR= 'Dell Secureworks'         }}
         groundling64.sys       {Obj @{Driver=$_;EDR= 'Dell Secureworks'         }}
         esensor.sys            {Obj @{Driver=$_;EDR= 'Endgame'                  }}
