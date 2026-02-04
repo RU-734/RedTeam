@@ -1,3 +1,6 @@
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+
 Function Take-ScreenShot { 
     <#   
 .SYNOPSIS   
@@ -220,8 +223,14 @@ If ($Screen) {
         If ($file -eq "") { 
             $file = "$pwd\image.bmp" 
             } 
+
+        # Map imagetype to ImageFormat
+        $format = [System.Drawing.Imaging.ImageFormat]::Bmp
+        if($imagetype -eq "jpeg") { $format = [System.Drawing.Imaging.ImageFormat]::Jpeg }
+        if($imagetype -eq "png") { $format = [System.Drawing.Imaging.ImageFormat]::Png }
+
         Write-Verbose "Creating screen file: $file with imagetype of $imagetype" 
-        $capture.CaptureScreenToFile($file,$imagetype) 
+        $capture.CaptureScreenToFile($file,$format)
         } 
     ElseIf ($print) { 
         $img = $Capture.CaptureScreen() 
@@ -241,8 +250,14 @@ If ($ActiveWindow) {
         If ($file -eq "") { 
             $file = "$pwd\image.bmp" 
             } 
+
+        # Map imagetype to ImageFormat
+        $format = [System.Drawing.Imaging.ImageFormat]::Bmp
+        if($imagetype -eq "jpeg") { $format = [System.Drawing.Imaging.ImageFormat]::Jpeg }
+        if($imagetype -eq "png") { $format = [System.Drawing.Imaging.ImageFormat]::Png }
+
         Write-Verbose "Creating activewindow file: $file with imagetype of $imagetype" 
-        $capture.CaptureActiveWindowToFile($file,$imagetype) 
+        $capture.CaptureActiveWindowToFile($file,$format)
         } 
     ElseIf ($print) { 
         $img = $Capture.CaptureActiveWindow() 
